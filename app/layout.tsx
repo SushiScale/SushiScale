@@ -5,6 +5,81 @@ import "./globals.css";
 
 const siteUrl = "https://sushiscale.com";
 
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://sushiscale.com/#organization",
+      name: "SushiScale",
+      url: "https://sushiscale.com/",
+      email: "sushiscale@gmail.com",
+      description:
+        "SushiScale provides white-label digital marketing fulfillment services, including Meta Ads management, GoHighLevel setup, sales funnels, landing pages, and marketing automation for agencies.",
+      areaServed: [
+        {
+          "@type": "Country",
+          name: "United States",
+        },
+        {
+          "@type": "Country",
+          name: "India",
+        },
+      ],
+      knowsAbout: [
+        "Meta Ads Management",
+        "Facebook Advertising",
+        "GoHighLevel",
+        "Lead Generation",
+        "Sales Funnels",
+        "CRM Automation",
+        "White-Label Agency Fulfillment",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://sushiscale.com/#website",
+      url: "https://sushiscale.com/",
+      name: "SushiScale",
+      publisher: {
+        "@id": "https://sushiscale.com/#organization",
+      },
+      inLanguage: "en-US",
+    },
+    {
+      "@type": "Service",
+      "@id": "https://sushiscale.com/#meta-ads",
+      name: "White-Label Meta Ads Management",
+      serviceType: "Meta Ads Management",
+      provider: {
+        "@id": "https://sushiscale.com/#organization",
+      },
+      areaServed: ["US", "IN"],
+    },
+    {
+      "@type": "Service",
+      "@id": "https://sushiscale.com/#ghl",
+      name: "White-Label GoHighLevel Services",
+      serviceType: "GoHighLevel Setup and CRM Automation",
+      provider: {
+        "@id": "https://sushiscale.com/#organization",
+      },
+      areaServed: ["US", "IN"],
+    },
+    {
+      "@type": "Service",
+      "@id": "https://sushiscale.com/#funnels",
+      name: "White-Label Funnels and Landing Pages",
+      serviceType: "Sales Funnel and Landing Page Creation",
+      provider: {
+        "@id": "https://sushiscale.com/#organization",
+      },
+      areaServed: ["US", "IN"],
+    },
+  ],
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
 
