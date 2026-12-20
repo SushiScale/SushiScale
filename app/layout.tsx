@@ -1,20 +1,32 @@
+
 import type { Metadata } from "next";
 import Script from "next/script";
 import "./globals.css";
 
+const siteUrl = "https://sushiscale.com";
+
 export const metadata: Metadata = {
-  title: "SushiScale – White-Label Meta Ads & Funnels for Agencies",
+  metadataBase: new URL(siteUrl),
+
+  title: {
+    default: "White-Label Meta Ads & Funnels for Agencies | SushiScale",
+    template: "%s | SushiScale",
+  },
+
   description:
-    "We help agency owners create consistent leads for their clients using Meta Ads, GoHighLevel, high-converting funnels, and automated follow-up systems — starting at $270/month per client.",
+    "Scale your agency without hiring an in-house team. SushiScale delivers white-label Meta Ads, GoHighLevel, high-converting funnels, and automated lead follow-up starting at $270/month per client.",
+
+  applicationName: "SushiScale",
+
   keywords: [
-    "white label Meta Ads",
-    "white label GoHighLevel",
-    "agency fulfillment",
-    "white label funnels",
-    "Meta Ads for agencies",
-    "GHL white label",
-    "lead generation agency",
-    "white label digital marketing",
+    "white label Meta Ads agency",
+    "white label Facebook Ads management",
+    "white label GoHighLevel services",
+    "agency fulfillment services",
+    "white label lead generation",
+    "white label marketing agency",
+    "Meta Ads management for agencies",
+    "white label sales funnels",
   ],
 
   verification: {
@@ -24,28 +36,36 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
-    title: "SushiScale – White-Label Meta Ads & Funnels for Agencies",
+    title: "White-Label Meta Ads & Funnels for Agencies | SushiScale",
     description:
-      "Scale your agency without hiring. We handle Meta Ads, GHL, funnels, creatives, and tracking for your clients — starting at $270/month.",
-    url: "https://sushiscale.com",
+      "Scale your agency without hiring. Get white-label Meta Ads, GoHighLevel, funnels, creatives, and automated follow-up from SushiScale.",
+    url: siteUrl,
     siteName: "SushiScale",
+    locale: "en_US",
     type: "website",
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "SushiScale – White-Label Meta Ads & Funnels for Agencies",
+    title: "White-Label Meta Ads & Funnels for Agencies | SushiScale",
     description:
-      "Scale your agency without hiring. We handle Meta Ads, GHL, funnels, creatives, and tracking for your clients.",
+      "Scale your agency without hiring. White-label Meta Ads, GoHighLevel, funnels, creatives, and automated follow-up.",
   },
 
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
 
   alternates: {
-    canonical: "https://sushiscale.com",
+    canonical: "/",
   },
 };
 
