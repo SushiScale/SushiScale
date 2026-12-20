@@ -1,7 +1,7 @@
+
 "use client";
 
 import { useState } from "react";
-
 
 const faqs = [
   {
@@ -51,7 +51,6 @@ const faqs = [
   },
 ];
 
-
 export default function FAQ() {
   const [open, setOpen] = useState<number | null>(0);
 
@@ -85,24 +84,15 @@ export default function FAQ() {
 
             return (
               <div
-  id={`faq-answer-${index}`}
-  role="region"
-  aria-labelledby={`faq-question-${index}`}
-  className={`grid transition-all duration-300 ${
-    isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-  }`}
->
-                <<button
-  type="button"
-  aria-expanded={isOpen}
-  aria-controls={`faq-answer-${index}`}
-  id={`faq-question-${index}`}
-  onClick={() => setOpen(isOpen ? null : index)}
-  className="flex w-full items-center justify-between px-8 py-7 text-left transition-colors hover:bg-slate-50"
->
-                  onClick={() =>
-                    setOpen(isOpen ? null : index)
-                  }
+                key={faq.question}
+                className="border-b border-slate-100 last:border-b-0"
+              >
+                <button
+                  type="button"
+                  aria-expanded={isOpen}
+                  aria-controls={`faq-answer-${index}`}
+                  id={`faq-question-${index}`}
+                  onClick={() => setOpen(isOpen ? null : index)}
                   className="flex w-full items-center justify-between px-8 py-7 text-left transition-colors hover:bg-slate-50"
                 >
                   <span className="pr-4 text-lg font-semibold text-slate-900">
@@ -110,8 +100,9 @@ export default function FAQ() {
                   </span>
 
                   <div
-                    className={`flex h-10 w-10 items-center justify-center rounded-full bg-slate-100 transition-transform duration-300 ${isOpen ? "rotate-180" : ""
-                      }`}
+                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-slate-100 transition-transform duration-300 ${
+                      isOpen ? "rotate-180" : ""
+                    }`}
                   >
                     <svg
                       className="h-5 w-5 text-slate-500"
@@ -119,6 +110,7 @@ export default function FAQ() {
                       stroke="currentColor"
                       strokeWidth="2"
                       viewBox="0 0 24 24"
+                      aria-hidden="true"
                     >
                       <path
                         strokeLinecap="round"
@@ -130,18 +122,15 @@ export default function FAQ() {
                 </button>
 
                 <div
-                  className={`grid transition-all duration-300 ${isOpen
-                      ? "grid-rows-[1fr]"
-                      : "grid-rows-[0fr]"
-                    }`}
+                  id={`faq-answer-${index}`}
+                  role="region"
+                  aria-labelledby={`faq-question-${index}`}
+                  hidden={!isOpen}
+                  className="px-8 pb-7"
                 >
-                  <div className="overflow-hidden">
-                    <div className="px-8 pb-7">
-                      <p className="leading-8 text-slate-600">
-                        {faq.answer}
-                      </p>
-                    </div>
-                  </div>
+                  <p className="leading-8 text-slate-600">
+                    {faq.answer}
+                  </p>
                 </div>
               </div>
             );
