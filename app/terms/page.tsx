@@ -4,9 +4,9 @@ export const metadata: Metadata = {
   title: "Terms of Service | SushiScale",
   description: "Terms of Service for SushiScale",
   robots: {
-    index: false,
-    follow: false,
-  },
+  index: false,
+  follow: true,
+},
 };
 
 export default function TermsPage() {
