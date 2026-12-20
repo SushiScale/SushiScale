@@ -17,7 +17,12 @@ export default function Navbar() {
     };
   }, []);
 
-  const links = ["Home", "Services", "Results", "Contact"];
+  const links = [
+  { label: "Home", href: "#home" },
+  { label: "Services", href: "#services" },
+  { label: "FAQ", href: "#faq" },
+  { label: "Contact", href: "#contact" },
+];
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 px-4 pt-4">
@@ -39,14 +44,14 @@ export default function Navbar() {
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-8">
             {links.map((item) => (
-              <a
-                key={item}
-                href={`#${item.toLowerCase()}`}
-                className="relative text-sm font-medium text-slate-600 transition-all duration-200 hover:text-slate-900 after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:w-0 after:bg-blue-600 after:transition-all after:duration-300 hover:after:w-full"
-              >
-                {item}
-              </a>
-            ))}
+  <a
+    key={item.label}
+    href={item.href}
+    className="relative text-sm font-medium text-slate-600 transition-all duration-200 hover:text-slate-900 after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:w-0 after:bg-blue-600 after:transition-all after:duration-300 hover:after:w-full"
+  >
+    {item.label}
+  </a>
+))}
 
             <a
               href="#booking"
@@ -58,10 +63,13 @@ export default function Navbar() {
 
           {/* Mobile Toggle */}
           <button
-            onClick={() => setOpen(!open)}
-            aria-label="Toggle menu"
-            className="flex md:hidden items-center justify-center w-10 h-10 rounded-xl border border-slate-200 bg-white/80 backdrop-blur"
-          >
+  type="button"
+  onClick={() => setOpen(!open)}
+  aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+  aria-expanded={open}
+  aria-controls="mobile-navigation"
+  className="flex md:hidden items-center justify-center w-10 h-10 rounded-xl border border-slate-200 bg-white/80 backdrop-blur"
+>
             <svg
               className="w-5 h-5 text-slate-900"
               fill="none"
@@ -94,15 +102,15 @@ export default function Navbar() {
           <div className="px-6 pb-6 pt-2 border-t border-slate-100">
             <div className="flex flex-col gap-2">
               {links.map((item) => (
-                <a
-                  key={item}
-                  href={`#${item.toLowerCase()}`}
-                  onClick={() => setOpen(false)}
-                  className="rounded-xl px-4 py-3 text-sm font-medium text-slate-700 transition hover:bg-slate-100 hover:text-slate-900"
-                >
-                  {item}
-                </a>
-              ))}
+  <a
+    key={item.label}
+    href={item.href}
+    onClick={() => setOpen(false)}
+    className="rounded-xl px-4 py-3 text-sm font-medium text-slate-700 transition hover:bg-slate-100 hover:text-slate-900"
+  >
+    {item.label}
+  </a>
+))}
 
               <a
                 href="#booking"
