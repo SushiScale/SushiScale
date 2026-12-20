@@ -2,38 +2,55 @@
 
 import { useState } from "react";
 
+
 const faqs = [
   {
-    question: "How much ad spend do I need?",
+    question: "What is white-label marketing fulfillment?",
     answer:
-      "We recommend a minimum of $500/month in ad spend to generate meaningful data and consistent lead flow. This is separate from our management fee.",
+      "White-label marketing fulfillment allows your agency to outsource services such as Meta Ads management, GoHighLevel setup, sales funnels, and automation to a fulfillment partner. We work behind the scenes while you deliver the services under your own agency brand.",
   },
   {
-    question: "Do I need a website?",
+    question: "How much does white-label Meta Ads management cost?",
     answer:
-      "No. We can build a funnel or landing page for you if needed.",
+      "Our services start at $270 per month per client. The exact cost depends on the services required. Advertising spend is separate from our management fee.",
   },
   {
-    question: "How long before I see results?",
+    question: "How much ad spend does a client need?",
     answer:
-      "Most campaigns begin generating data within the first few days. Optimization and scaling happen as data comes in.",
+      "We recommend a minimum of $500 per month in advertising spend to generate meaningful campaign data and work toward consistent lead generation. This budget is paid separately from our management fee.",
   },
   {
-    question: "Do you only manage Facebook Ads?",
+    question: "Do you provide GoHighLevel services for agencies?",
     answer:
-      "No. We also help with funnels, landing pages, lead tracking, GoHighLevel setup, CRM systems, automation, and follow-up.",
+      "Yes. We provide GoHighLevel setup, CRM configuration, pipelines, workflows, lead routing, and automation services. Our GHL setup pricing currently ranges from $80 to $300.",
   },
   {
-    question: "Do you guarantee results?",
+    question: "Can you work completely under my agency's brand?",
     answer:
-      "No agency can guarantee results. We focus on proven systems, testing, optimization, and continuous improvement.",
+      "Yes. Our white-label fulfillment model is designed for agencies. We work behind the scenes so you can maintain the client relationship and deliver services under your own brand.",
   },
   {
-    question: "How do we get started?",
+    question: "Do I need an existing website or landing page?",
     answer:
-      "Simply complete the qualification form and schedule a strategy call. We'll walk you through the next steps.",
+      "No. We can create sales funnels and landing pages for your campaigns if needed. You can discuss your requirements with us during a strategy call.",
+  },
+  {
+    question: "How long does it take to see advertising results?",
+    answer:
+      "Campaigns can begin generating data within the first few days after launch. Optimization and scaling take time as performance data becomes available. Results vary depending on the offer, audience, competition, and advertising budget.",
+  },
+  {
+    question: "Do you guarantee leads or advertising results?",
+    answer:
+      "No. We don't guarantee a specific number of leads, revenue, or return on ad spend. We focus on campaign setup, testing, optimization, tracking, and continuous improvement.",
+  },
+  {
+    question: "How can my agency get started?",
+    answer:
+      "Complete the qualification form on our website and schedule a strategy call. We'll discuss your agency, client requirements, services, and the next steps for working together.",
   },
 ];
+
 
 export default function FAQ() {
   const [open, setOpen] = useState<number | null>(0);
@@ -68,14 +85,21 @@ export default function FAQ() {
 
             return (
               <div
-                key={faq.question}
-                className={
-                  index !== faqs.length - 1
-                    ? "border-b border-slate-100"
-                    : ""
-                }
-              >
-                <button
+  id={`faq-answer-${index}`}
+  role="region"
+  aria-labelledby={`faq-question-${index}`}
+  className={`grid transition-all duration-300 ${
+    isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+  }`}
+>
+                <<button
+  type="button"
+  aria-expanded={isOpen}
+  aria-controls={`faq-answer-${index}`}
+  id={`faq-question-${index}`}
+  onClick={() => setOpen(isOpen ? null : index)}
+  className="flex w-full items-center justify-between px-8 py-7 text-left transition-colors hover:bg-slate-50"
+>
                   onClick={() =>
                     setOpen(isOpen ? null : index)
                   }
