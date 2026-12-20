@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -21,6 +22,7 @@ export default function Booking() {
   });
 
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   const steps: Step[] = ["q1", "q2", "form"];
   const currentStep = steps.indexOf(step);
@@ -39,30 +41,35 @@ export default function Booking() {
       label: "Agency Name",
       type: "text",
       required: true,
+      autoComplete: "organization",
     },
     {
       key: "fullName",
       label: "Full Name",
       type: "text",
       required: true,
+      autoComplete: "name",
     },
     {
       key: "email",
       label: "Email Address",
       type: "email",
       required: true,
+      autoComplete: "email",
     },
     {
       key: "phone",
       label: "Phone Number",
       type: "tel",
       required: true,
+      autoComplete: "tel",
     },
     {
       key: "website",
-      label: "Website (Optional)",
+      label: "Agency Website (Optional)",
       type: "url",
       required: false,
+      autoComplete: "url",
     },
   ];
 
@@ -70,6 +77,7 @@ export default function Booking() {
     e: React.FormEvent<HTMLFormElement>
   ) {
     e.preventDefault();
+    setError("");
 
     try {
       setLoading(true);
@@ -87,14 +95,19 @@ export default function Booking() {
 
       const result = await response.json();
 
-      if (result.success) {
-        setStep("success");
-      } else {
-        alert("Failed to send booking.");
+      if (!response.ok || !result.success) {
+        setError(
+          result.message || "Failed to submit your application. Please try again."
+        );
+        return;
       }
+
+      setStep("success");
     } catch (error) {
-      console.error(error);
-      alert("Something went wrong.");
+      console.error("Booking submission error:", error);
+      setError(
+        "Something went wrong. Please try again later."
+      );
     } finally {
       setLoading(false);
     }
@@ -103,6 +116,7 @@ export default function Booking() {
   return (
     <section
       id="booking"
+      aria-labelledby="booking-heading"
       className="relative overflow-hidden bg-slate-50 px-6 py-24"
     >
       <div className="absolute inset-0 bg-gradient-to-b from-white via-slate-50 to-white" />
@@ -115,25 +129,38 @@ export default function Booking() {
             Free Strategy Call
           </div>
 
-          <h2 className="text-4xl font-black tracking-tight text-slate-900 sm:text-5xl">
-            Let's See If We're A Fit
+          <h2
+            id="booking-heading"
+            className="text-4xl font-black tracking-tight text-slate-900 sm:text-5xl"
+          >
+            Find the Right Fulfillment Partner for Your Agency
           </h2>
 
           <p className="mt-4 text-slate-600">
+            Tell us about your agency and discover how our
+            white-label Meta Ads, GoHighLevel, and marketing
+            fulfillment services can help you scale.
+          </p>
+
+          <p className="mt-2 text-sm text-slate-500">
             Takes less than 60 seconds.
           </p>
         </div>
 
         <div className="rounded-[32px] border border-slate-200 bg-white/80 p-8 shadow-xl backdrop-blur-xl md:p-10">
           {step !== "success" && (
-            <div className="mb-10 flex justify-center gap-3">
+            <div
+              className="mb-10 flex justify-center gap-3"
+              aria-label={`Step ${currentStep + 1} of 3`}
+            >
               {steps.map((s, index) => (
                 <div
                   key={s}
-                  className={`h-3 w-3 rounded-full transition-all duration-300 ${index <= currentStep
-                    ? "scale-110 bg-blue-600"
-                    : "bg-slate-200"
-                    }`}
+                  className={`h-3 w-3 rounded-full transition-all duration-300 ${
+                    index <= currentStep
+                      ? "scale-110 bg-blue-600"
+                      : "bg-slate-200"
+                  }`}
                 />
               ))}
             </div>
@@ -146,13 +173,14 @@ export default function Booking() {
               </p>
 
               <h3 className="mb-8 text-2xl font-bold text-slate-900">
-                How many active clients do you currently have?
+                How many active clients does your agency currently have?
               </h3>
 
               <div className="grid gap-4">
                 {clientOptions.map((option) => (
                   <button
                     key={option}
+                    type="button"
                     onClick={() => {
                       setAnswers((prev) => ({
                         ...prev,
@@ -187,6 +215,7 @@ export default function Booking() {
 
               <div className="grid gap-4">
                 <button
+                  type="button"
                   onClick={() => {
                     setAnswers((prev) => ({
                       ...prev,
@@ -202,10 +231,9 @@ export default function Booking() {
                 </button>
 
                 <button
+                  type="button"
                   onClick={() =>
-                    alert(
-                      "No problem. Reach out when you're ready."
-                    )
+                    alert("No problem. Reach out when you're ready.")
                   }
                   className="rounded-2xl border border-slate-200 bg-white p-5 text-left transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
                 >
@@ -230,65 +258,48 @@ export default function Booking() {
               <div className="space-y-5">
                 {fields.map((field) => (
                   <div key={field.key}>
-                    <label className="mb-2 block text-sm font-semibold text-slate-700">
+                    <label
+                      htmlFor={`booking-${field.key}`}
+                      className="mb-2 block text-sm font-semibold text-slate-700"
+                    >
                       {field.label}
                     </label>
 
                     <input
+                      id={`booking-${field.key}`}
+                      name={field.key}
                       type={field.type}
                       required={field.required}
+                      autoComplete={field.autoComplete}
                       value={
                         formData[
-                        field.key as keyof typeof formData
+                          field.key as keyof typeof formData
                         ]
                       }
                       onChange={(e) =>
-                        setFormData({
-                          ...formData,
+                        setFormData((prev) => ({
+                          ...prev,
                           [field.key]: e.target.value,
-                        })
+                        }))
                       }
-                      className="
-                        w-full
-                        rounded-2xl
-                        border
-                        border-slate-200
-                        bg-white
-                        px-4
-                        py-4
-                        text-sm
-                        outline-none
-                        transition-all
-                        focus:border-blue-500
-                        focus:ring-4
-                        focus:ring-blue-100
-                      "
+                      className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-4 text-sm outline-none transition-all focus:border-blue-500 focus:ring-4 focus:ring-blue-100"
                     />
                   </div>
                 ))}
 
+                {error && (
+                  <p
+                    role="alert"
+                    className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700"
+                  >
+                    {error}
+                  </p>
+                )}
+
                 <button
                   type="submit"
                   disabled={loading}
-                  className="
-                    mt-4
-                    flex
-                    w-full
-                    items-center
-                    justify-center
-                    rounded-2xl
-                    bg-blue-600
-                    px-6
-                    py-4
-                    font-semibold
-                    text-white
-                    transition-all
-                    duration-300
-                    hover:-translate-y-1
-                    hover:bg-blue-700
-                    hover:shadow-xl
-                    disabled:opacity-60
-                  "
+                  className="mt-4 flex w-full items-center justify-center rounded-2xl bg-blue-600 px-6 py-4 font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-blue-700 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {loading
                     ? "Submitting..."
@@ -299,7 +310,11 @@ export default function Booking() {
           )}
 
           {step === "success" && (
-            <div className="text-center">
+            <div
+              className="text-center"
+              role="status"
+              aria-live="polite"
+            >
               <div className="mx-auto mb-8 flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br from-green-100 to-green-200 text-4xl text-green-600 shadow-lg">
                 ✓
               </div>
