@@ -5,6 +5,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: "https://sushiscale.com/",
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 1,
     },
   ];
 }
