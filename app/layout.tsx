@@ -165,6 +165,12 @@ export default function RootLayout({
       </head>
 
       <body>
+        <script
+  type="application/ld+json"
+  dangerouslySetInnerHTML={{
+    __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+  }}
+/>
         <Script id="meta-pixel" strategy="afterInteractive">
           {`
             !function(f,b,e,v,n,t,s)
