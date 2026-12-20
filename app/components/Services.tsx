@@ -9,44 +9,46 @@ import {
   Workflow,
 } from "lucide-react";
 
+
 const services = [
   {
     icon: Megaphone,
-    title: "Meta Ads",
+    title: "White-Label Meta Ads Management",
     description:
-      "Campaign setup, optimization, targeting, testing, and ongoing management.",
+      "Facebook and Instagram advertising campaign setup, audience targeting, creative testing, optimization, and ongoing campaign management under your agency's brand.",
   },
   {
     icon: Workflow,
-    title: "GoHighLevel",
+    title: "GoHighLevel Setup & Automation",
     description:
-      "CRM setup, automations, pipelines, lead routing, and account management.",
+      "GoHighLevel CRM configuration, pipelines, workflows, lead routing, and account setup to help agencies manage and convert incoming leads.",
   },
   {
     icon: LayoutTemplate,
-    title: "Funnels & Landing Pages",
+    title: "Sales Funnels & Landing Pages",
     description:
-      "High-converting funnels built to turn traffic into booked appointments.",
+      "Conversion-focused sales funnels and landing pages designed to turn advertising traffic into qualified leads and booked appointments.",
   },
   {
     icon: MessageSquare,
-    title: "Automated Follow-Up",
+    title: "Automated Lead Follow-Up",
     description:
-      "SMS, email, and automation sequences that engage leads instantly.",
+      "SMS, email, and CRM automation workflows that help agencies and their clients respond to new leads and maintain consistent follow-up.",
   },
   {
     icon: PenTool,
-    title: "Creatives & Copy",
+    title: "Ad Creatives & Copywriting",
     description:
-      "Ad creatives and messaging tailored to each niche, offer, and audience.",
+      "Advertising creatives, ad copy, and messaging tailored to different business niches, offers, and target audiences.",
   },
   {
     icon: BarChart3,
-    title: "Tracking & Reporting",
+    title: "Conversion Tracking & Reporting",
     description:
-      "Conversion tracking, attribution, dashboards, and client reporting.",
+      "Conversion tracking, campaign attribution, performance dashboards, and reporting to help agencies monitor marketing performance.",
   },
 ];
+
 
 export default function Services() {
   return (
@@ -66,17 +68,19 @@ export default function Services() {
           </div>
 
           <h2 className="mx-auto max-w-4xl text-4xl font-black tracking-tight text-slate-900 sm:text-5xl">
-            Everything Your Clients Need.
-            <br />
-            <span className="text-blue-600">
-              Nothing You Have To Touch.
-            </span>
-          </h2>
+  Your White-Label Marketing Fulfillment Partner.
+  <br />
+  <span className="text-blue-600">
+    We Handle Delivery. You Grow Your Agency.
+  </span>
+</h2>
 
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-slate-600">
-            We become your fulfillment team behind the scenes.
-            Your clients see your brand. We do the work.
-          </p>
+  Outsource Meta Ads management, GoHighLevel services,
+  funnels, and marketing automation to one white-label
+  fulfillment team. Deliver under your agency's brand
+  without building an in-house team.
+</p>
         </div>
 
         {/* Feature Grid */}
