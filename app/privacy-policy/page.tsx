@@ -1,3 +1,13 @@
+import type { Metadata } from "next";
+export const metadata: Metadata = {
+  title: "Privacy Policy | SushiScale",
+  description:
+    "Read SushiScale's Privacy Policy to understand how we collect, use, and protect your personal information.",
+  robots: {
+    index: false,
+    follow: true,
+  },
+};
 export default function PrivacyPolicyPage() {
   return (
     <main className="min-h-screen bg-white">
