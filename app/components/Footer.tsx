@@ -4,12 +4,11 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   const navigation = [
-    { label: "Home", href: "#home" },
-    { label: "Services", href: "#services" },
-    { label: "About", href: "#about" },
-    { label: "Results", href: "#results" },
-    { label: "Contact", href: "#contact" },
-  ];
+  { label: "Home", href: "#home" },
+  { label: "Services", href: "#services" },
+  { label: "FAQ", href: "#faq" },
+  { label: "Contact", href: "#contact" },
+];
 
   const legal = [
     { label: "Privacy Policy", href: "/privacy-policy" },
@@ -36,10 +35,10 @@ export default function Footer() {
               </p>
 
               <h2 className="max-w-2xl text-3xl font-black tracking-tight text-white md:text-4xl">
-                Keep the clients.
-                <br />
-                Let us handle the fulfillment.
-              </h2>
+  Grow your agency without
+  <br />
+  building an in-house fulfillment team.
+</h2>
             </div>
 
             <a
@@ -60,10 +59,12 @@ export default function Footer() {
             </h3>
 
             <p className="mt-4 max-w-md leading-7 text-slate-400">
-              We help business owners create consistent leads using
-              Meta Ads, GHL, high-converting funnels, landing pages,
-              and automated follow-up systems.
-            </p>
+  SushiScale is a white-label marketing fulfillment partner
+  for digital marketing agencies. We provide Meta Ads
+  management, GoHighLevel services, sales funnels,
+  landing pages, and automated lead follow-up under
+  your agency's brand.
+</p>
           </div>
 
           {/* Navigation */}
