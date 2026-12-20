@@ -41,25 +41,27 @@ export default function Hero() {
         </div>
 
         {/* Headline */}
-        <h1 className="max-w-5xl text-5xl font-black tracking-tight text-slate-900 sm:text-6xl lg:text-7xl">
-          We Help Businesses
-          <span className="text-blue-600">
-            {" "}
-            Generate Consistent Leads
-          </span>
-          <br />
-          Using Meta Ads, Funnels & Automation.
-        </h1>
+        
+<h1 className="max-w-5xl text-5xl font-black tracking-tight text-slate-900 sm:text-6xl lg:text-7xl">
+  White-Label Meta Ads & Marketing
+  <span className="text-blue-600">
+    {" "}Fulfillment for Agencies.
+  </span>
+</h1>
+
 
         {/* Description */}
-        <p className="mt-8 max-w-2xl text-base leading-8 text-slate-600">
-          We'll handle all your Facebook ads, funnels,
-          GoHighLevel, creatives, tracking, and follow-up
-          systems.
-          <br />
-          You keep the client, mark up the service, and stay
-          focused on sales.
-        </p>
+        
+<p className="mt-8 max-w-2xl text-base leading-8 text-slate-600">
+  Grow your agency with a reliable white-label fulfillment
+  partner. We handle Meta Ads management, GoHighLevel,
+  sales funnels, landing pages, ad creatives, tracking,
+  and automated lead follow-up.
+  <br />
+  You own the client relationship, set your pricing,
+  and focus on growing your agency while we handle delivery.
+</p>
+
 
         {/* Offer Cards */}
         <div className="mt-10 flex flex-wrap items-stretch gap-4">
@@ -169,13 +171,13 @@ export default function Hero() {
 
             <div>
               <h3 className="text-xl font-bold text-slate-900">
-                White-Label Fulfillment
+                White-Label Marketing Fulfillment for Agencies
               </h3>
 
               <p className="mt-2 text-slate-600">
-                Your clients never know we're involved.
-                Everything is delivered under your agency's
-                brand while you focus on growth.
+                We work behind the scenes as your agency's fulfillment partner.
+Your clients experience your brand while we handle the marketing
+services and delivery.
               </p>
             </div>
           </div>
